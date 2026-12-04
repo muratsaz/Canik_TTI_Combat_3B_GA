@@ -1,0 +1,89 @@
+{
+  "project": "Canik TTI Combat 17 Parçalı 3B GLB Montaj/Demontaj Genetik Algoritma Karar Modeli",
+  "parts_count": 17,
+  "parts": [
+    "govde",
+    "sarjor_mandali",
+    "tetik_govdesi",
+    "tetik_dili",
+    "sokme_mandali",
+    "surgu_salma",
+    "sarjor_hunisi",
+    "namlu",
+    "namlu_kilidi",
+    "surgu",
+    "namlu_pimi",
+    "tirnak",
+    "optik_plaka",
+    "arka_gez",
+    "on_arpacik",
+    "kompanzator",
+    "sarjor"
+  ],
+  "glb_nodes": [
+    "Body001",
+    "Mag-Rel-Btn001",
+    "Trigger003",
+    "Trigger004",
+    "Btn001",
+    "Lever001",
+    "Mag-Well001",
+    "Barrel001",
+    "Barrel-Stop001",
+    "upper-Rail001",
+    "Barrel-Pin001",
+    "Extractor001",
+    "Optic-Plate001",
+    "Back-sight001",
+    "Front-sight001",
+    "compensator001",
+    "Bullet-Mag001"
+  ],
+  "population": 64,
+  "generations": 75,
+  "retained_elites": 2,
+  "paired_seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88
+  ],
+  "policy": "Paylaşımlı 10 gizli birimli tanh sinir ağı (120 parametre); 9 anlık durum/yapı özelliği + görev yönü",
+  "hidden_units": 10,
+  "genome_size": 120,
+  "fitness_weights": {
+    "progress": 0.85,
+    "continuity": 0.15
+  },
+  "split_sizes": [
+    60,
+    64,
+    160
+  ],
+  "split_seed": 202612,
+  "features": [
+    "pos_x",
+    "pos_y",
+    "radial",
+    "size_norm",
+    "in_deg_norm",
+    "out_deg_norm",
+    "mounted_neighbors_norm",
+    "same_group",
+    "same_axis"
+  ],
+  "tournament_size": 3,
+  "crossover_probability": 0.5,
+  "mutation_probability": 0.18,
+  "mutation_std": 0.35,
+  "held_out_showcase": [
+    "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+    "Tam TTI Combat (17 parça) · Tam Demontaj",
+    "Sade TTI Combat (14 parça) · Montaj",
+    "Sade TTI Combat (14 parça) · Demontaj"
+  ]
+}

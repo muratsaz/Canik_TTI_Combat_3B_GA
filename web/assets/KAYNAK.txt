@@ -1,0 +1,15 @@
+CANiK TTI Combat - Blender gorsel modeli
+
+Kaynak: FraDirahra - TTI Canik 1.0.1
+https://thunderstore.io/c/h3vr/p/FraDirahra/TTI_Canik/
+Ucretsiz orijinal oyun paketi:
+https://thunderstore.io/package/download/FraDirahra/TTI_Canik/1.0.1/
+
+Kaynak paket .blend olarak sunulmadigi icin gorsel mesh Blender'a aktarildi.
+CANiK_TTI_Combat.blend: Blender 5.3 ile kaydedildi. Renk dokulari dosyaya gomuludur.
+CANiK_TTI_Combat.glb: Eski Blender surumleri icin Dosya > Ice Aktar > glTF 2.0.
+
+Model 17 ayri gorsel parca icerir. Oyun kodu dahil edilmedi.
+Materyaller kaynak oyun shader'i yerine Blender materyalleriyle olusturuldu.
+Kaynak sayfa ayri bir ticari kullanim / yeniden dagitim lisansi belirtmiyor.
+Ucretsiz indirme erisimi, ticari kullanim veya yeniden dagitim izni anlamina gelmez.

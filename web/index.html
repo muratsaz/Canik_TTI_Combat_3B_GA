@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Canik TTI Combat 17 parçalı gerçek 3B GLB modelinde genetik algoritma ile eğitilmiş canlı montaj ve demontaj karar sistemi.">
+  <title>Canik TTI Combat · 3B Genetik Algoritma Karar Laboratuvarı</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <strong>CANIK TTI COMBAT · 3B GA</strong>
+          <span class="brand-sub">Evrimsel Montaj &amp; Demontaj Karar Sistemi</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge" id="checkpointBadge">Model yükleniyor…</span>
+        <span class="badge badge-live" id="liveBadge">Bağlanıyor</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GENETİK ALGORİTMA + ELİTİZM · CANLI 3B ÇIKARIM</p>
+        <h1>Mevcut duruma göre parça seçimi</h1>
+        <p class="lead">
+          Hazır bir animasyon dizisi oynatılmaz. Her hamlede 17 parçanın güncel montaj durumu Python sunucusuna
+          gönderilir; genetik algoritmayla eğitilmiş sinir ağı tüm adayları anlık puanlar ve seçilen parça kendi
+          mekanik ekseninde hareket eder.
+        </p>
+      </div>
+      <div class="metrics-strip" id="metricsStrip" aria-label="Kayıtlı test özeti"></div>
+    </section>
+
+    <div class="workspace">
+      <section class="stage-card" aria-label="3B montaj sahnesi">
+        <div class="toolbar">
+          <div class="mode-group" role="group" aria-label="Görev yönü">
+            <button id="btnAssemble" type="button" aria-pressed="true">Birleştir (Montaj)</button>
+            <button id="btnDisassemble" type="button" aria-pressed="false">Ayır (Demontaj)</button>
+          </div>
+          <label class="scenario-picker">
+            <span>Senaryo</span>
+            <select id="scenarioSelect" disabled></select>
+          </label>
+          <button id="btnXray" class="ghost-btn" type="button" aria-pressed="false" title="Sürgüyü yarı saydam yap">
+            Sürgü X-Ray
+          </button>
+          <button id="btnLoadGlb" class="ghost-btn" type="button" title="Yerel .glb veya gömülü .gltf 3B model yükle">
+            .GLB Bağla
+          </button>
+          <input id="glbInput" type="file" accept=".glb,.gltf" hidden>
+          <button id="btnDefaultModel" class="ghost-btn" type="button" hidden title="Yerleşik 17 parçalı Canik TTI Combat GLB modeline dön">
+            Varsayılan 3B
+          </button>
+        </div>
+
+        <div class="viewport-wrap">
+          <canvas id="sceneCanvas" aria-label="Canik TTI Combat 3B parçalar sahnesi"></canvas>
+          <div class="legend">
+            <span><i class="swatch-tray"></i> Parça tezgâhı</span>
+            <span><i class="swatch-stand"></i> Birleşim standı</span>
+          </div>
+          <div class="floating-tools">
+            <button id="btnViewReset" type="button" title="Kamerayı sıfırla">Kamerayı sıfırla</button>
+          </div>
+          <div id="partTooltip" class="part-tooltip" hidden></div>
+          <p class="viewport-hint">Sol tık + sürükle: döndür · Tekerlek: yakınlaştır · Parçaya tıkla: seç</p>
+          <p id="sceneError" class="scene-error" hidden></p>
+        </div>
+
+        <section id="glbMapperPanel" class="glb-mapper" aria-label="Harici GLB parça eşleştirme" hidden>
+          <div class="glb-mapper-head">
+            <div>
+              <strong>Harici 3B Model Eşleştirme</strong>
+              <p id="glbNotice" class="glb-notice"></p>
+            </div>
+            <div class="glb-mapper-actions">
+              <button id="btnApplyGlb" class="primary-btn" type="button">Eşleştirmeyi Uygula</button>
+              <button id="btnCloseGlbMapper" class="ghost-btn" type="button">Gizle</button>
+            </div>
+          </div>
+          <div id="glbMappingGrid" class="glb-mapping-grid"></div>
+        </section>
+
+        <div class="playback-bar">
+          <div class="playback-actions">
+            <button id="btnNext" class="primary-btn" type="button" disabled>Sonraki hamle</button>
+            <button id="btnAuto" type="button" disabled>Otomatik oynat</button>
+            <button id="btnRestart" type="button" disabled>Baştan başlat</button>
+          </div>
+          <div class="progress-box">
+            <div class="progress-head">
+              <span id="progressLabel">0 / 0 hamle</span>
+              <span id="simTimeLabel">Süre: 0,0 sn</span>
+              <span id="errorCountLabel">Hata: 0</span>
+              <span id="continuityLabel">Süreklilik: —</span>
+            </div>
+            <progress id="progressBar" value="0" max="1"></progress>
+          </div>
+        </div>
+
+        <div class="sim-controls-bar" aria-label="Simülasyon ve hata toleransı ayarları">
+          <label class="sim-control">
+            <span>Hata Modu</span>
+            <select id="errorModeSelect">
+              <option value="misplace" selected>Yanlış Yuvaya Tak (Bırak)</option>
+              <option value="retry">Hata Yap &amp; Tekrar Dene</option>
+              <option value="stop">Katı (İlk hatada dur)</option>
+            </select>
+          </label>
+          <label class="sim-control sim-range">
+            <span>Animasyon Hızı <strong id="speedValue">1,00x</strong></span>
+            <input id="speedSlider" type="range" min="0.25" max="3" step="0.25" value="1">
+          </label>
+          <label class="sim-control sim-range">
+            <span>Karar Gürültüsü <strong id="noiseValue">0,00</strong></span>
+            <input id="noiseSlider" type="range" min="0" max="1.2" step="0.05" value="0">
+          </label>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Canlı model karar paneli">
+        <div class="panel-head">
+          <h2>Canlı Model Kararı</h2>
+          <span id="statusPill" class="pill">Hazırlanıyor</span>
+        </div>
+
+        <div class="decision-card">
+          <div class="decision-title" id="decisionPick">İlk hamle bekleniyor</div>
+          <p class="decision-sub" id="decisionDetail">Modelin ilk kararını görmek için “Sonraki hamle”ye bas.</p>
+          <div class="decision-tags" id="decisionTags"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-head">
+            <h3>Anlık Aday Puanları</h3>
+            <span id="candidateInfo">—</span>
+          </div>
+          <ol id="rankingList" class="ranking-list"></ol>
+          <p id="rankingEmpty" class="empty-note">Her hamlede en yüksek puanlı 6 aday burada güncellenir.</p>
+        </div>
+
+        <div class="section-block">
+          <div class="block-head">
+            <h3>Parça Durumu (17 Bileşen)</h3>
+            <span id="mountedRatio">0 / 17</span>
+          </div>
+          <ul id="partsGrid" class="parts-grid"></ul>
+        </div>
+
+        <div class="section-block">
+          <div class="block-head">
+            <h3>Hamle Geçmişi</h3>
+            <span id="historyCount">0</span>
+          </div>
+          <ol id="historyList" class="history-list"></ol>
+          <p id="historyEmpty" class="empty-note">Henüz hamle yapılmadı.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="lab-grid" aria-label="GA Parametreleri ve Koşu Karşılaştırma Laboratuvarı">
+      <article class="lab-card">
+        <div class="lab-card-head">
+          <div>
+            <h2>GA Parametreleri &amp; Canlı Eğitim</h2>
+            <p class="lab-sub">Parametreleri değiştirip sunucuda gerçek zamanlı evrim çalıştır ve 3B sahnede test et.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Hızlı parametre ön ayarları">
+          <button id="presetIdeal" class="preset-btn" type="button">İdeal (Elitizmli)</button>
+          <button id="presetNoElite" class="preset-btn" type="button">Elitizmsiz</button>
+          <button id="presetUndertrained" class="preset-btn" type="button">Yetersiz Eğitim</button>
+          <button id="presetHighMut" class="preset-btn" type="button">Aşırı Mutasyon</button>
+          <button id="presetSaved" class="preset-btn preset-saved" type="button">Kayıtlı Model (run1)</button>
+        </div>
+
+        <div class="param-grid">
+          <label class="param-field">
+            <span>Popülasyon</span>
+            <input id="paramPopulation" type="number" min="8" max="128" step="1" value="64">
+          </label>
+          <label class="param-field">
+            <span>Nesil Sayısı</span>
+            <input id="paramGenerations" type="number" min="1" max="120" step="1" value="75">
+          </label>
+          <label class="param-field">
+            <span>Elitizm (k)</span>
+            <input id="paramElitism" type="number" min="0" max="10" step="1" value="2">
+          </label>
+          <label class="param-field">
+            <span>Mutasyon Olasılığı</span>
+            <input id="paramMutProb" type="number" min="0" max="1" step="0.01" value="0.18">
+          </label>
+          <label class="param-field">
+            <span>Mutasyon Std</span>
+            <input id="paramMutStd" type="number" min="0" max="1.5" step="0.05" value="0.35">
+          </label>
+          <label class="param-field">
+            <span>Çaprazlama Olasılığı</span>
+            <input id="paramCrossProb" type="number" min="0" max="1" step="0.05" value="0.50">
+          </label>
+          <label class="param-field">
+            <span>Turnuva Boyutu</span>
+            <input id="paramTournament" type="number" min="2" max="8" step="1" value="3">
+          </label>
+          <label class="param-field">
+            <span>İlerleme Ağırlığı <em id="continuityWeightNote">Süreklilik: 0,15</em></span>
+            <input id="paramProgressWeight" type="number" min="0" max="1" step="0.05" value="0.85">
+          </label>
+          <label class="param-field">
+            <span>Tohum (Seed)</span>
+            <input id="paramSeed" type="number" min="0" max="999999" step="1" value="33">
+          </label>
+        </div>
+
+        <div class="train-action-row">
+          <button id="btnTrainLive" class="primary-btn" type="button">Bu Parametrelerle Eğit ve Uygula</button>
+          <span id="trainStatusText" class="train-status">Kayıtlı model aktif</span>
+        </div>
+
+        <div class="train-stats-strip">
+          <div class="mini-stat">
+            <span>Eğitim Süresi</span>
+            <strong id="statTrainTime">—</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Değerlendirme</span>
+            <strong id="statTrainEvals">—</strong>
+          </div>
+          <div class="mini-stat">
+            <span>İlk %100 Nesil</span>
+            <strong id="statFirstPerfect">—</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Canlı Test</span>
+            <strong id="statLiveTest">—</strong>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <span>Nesil Bazlı Evrim Eğrisi</span>
+            <div class="chart-legend">
+              <span><i class="dot-best"></i> En iyi uygunluk</span>
+              <span><i class="dot-mean"></i> Ortalama</span>
+              <span><i class="dot-solved"></i> Tam çözüm</span>
+            </div>
+          </div>
+          <svg id="liveChartSvg" viewBox="0 0 520 155" aria-label="Nesil bazlı canlı eğitim grafiği"></svg>
+          <p id="liveChartEmpty" class="empty-note">Canlı eğitim çalıştırıldığında nesil bazlı uygunluk ve çözüm oranı grafiği burada çizilir.</p>
+        </div>
+
+        <label class="snapshot-row">
+          <span>Nesil Anlık Görüntüsü (Snapshot)</span>
+          <select id="snapshotSelect" disabled>
+            <option value="">Önce canlı eğitim çalıştır…</option>
+          </select>
+        </label>
+      </article>
+
+      <article class="lab-card">
+        <div class="lab-card-head">
+          <div>
+            <h2>Koşu Karşılaştırma Tablosu</h2>
+            <p class="lab-sub">Farklı modellerin test başarısı, hata sayısı, simüle süresi ve sürekliliği otomatik kaydedilir.</p>
+          </div>
+          <button id="btnClearRuns" class="ghost-btn" type="button">Tabloyu Temizle</button>
+        </div>
+
+        <div class="runs-table-wrap">
+          <table class="runs-table">
+            <thead>
+              <tr>
+                <th>Model / Parametre</th>
+                <th>Senaryo</th>
+                <th>Eğitim</th>
+                <th>Test</th>
+                <th>Hata</th>
+                <th>Süre</th>
+                <th>Süreklilik</th>
+                <th>Sonuç</th>
+              </tr>
+            </thead>
+            <tbody id="runsTableBody"></tbody>
+          </table>
+          <p id="runsEmpty" class="empty-note runs-empty">Bir senaryo tamamlandığında veya katı modda hatada durduğunda sonuç satırı burada görünür.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footnote">
+      <span>
+        Not: Sahne, gerçek 17 parçalı görsel GLB modelini (<code>web/assets/CANiK_TTI_Combat.glb</code>) yalnızca görsel animasyon amaçlı kullanır; kaynak ve lisans notu <code>web/assets/KAYNAK.txt</code> dosyasındadır.
+      </span>
+      <span id="footerMeta"></span>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

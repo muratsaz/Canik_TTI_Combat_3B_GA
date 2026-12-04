@@ -1,0 +1,1282 @@
+{
+  "selected_seed": 33,
+  "selected_archive_generation": 70,
+  "selected_gen0_max_train_solved": 0.2833333333333333,
+  "selected_validation": {
+    "solved": 63,
+    "count": 64,
+    "completion_rate": 0.984375,
+    "mean_progress": 0.9895833333333333,
+    "mean_continuity": 0.48757633566856384,
+    "mean_fitness": 0.9142822868501146,
+    "by_direction": {
+      "assemble": {
+        "solved": 32,
+        "count": 32,
+        "mean_continuity": 0.4260213375091553
+      },
+      "disassemble": {
+        "solved": 31,
+        "count": 32,
+        "mean_continuity": 0.5491313338279724
+      }
+    }
+  },
+  "selected_test": {
+    "solved": 158,
+    "count": 160,
+    "completion_rate": 0.9875,
+    "mean_progress": 0.9916666666666666,
+    "mean_continuity": 0.4965461194515228,
+    "mean_fitness": 0.9173985853294528,
+    "by_direction": {
+      "assemble": {
+        "solved": 80,
+        "count": 80,
+        "mean_continuity": 0.42898091673851013
+      },
+      "disassemble": {
+        "solved": 78,
+        "count": 80,
+        "mean_continuity": 0.5641112327575684
+      }
+    },
+    "showcase": [
+      {
+        "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+        "solved": true,
+        "progress": 1.0,
+        "continuity": 0.5
+      },
+      {
+        "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+        "solved": true,
+        "progress": 1.0,
+        "continuity": 0.625
+      },
+      {
+        "label": "Sade TTI Combat (14 parça) · Montaj",
+        "solved": true,
+        "progress": 1.0,
+        "continuity": 0.42307692766189575
+      },
+      {
+        "label": "Sade TTI Combat (14 parça) · Demontaj",
+        "solved": true,
+        "progress": 1.0,
+        "continuity": 0.5769230723381042
+      }
+    ]
+  },
+  "summary": {
+    "elite": {
+      "runs_reaching_100_train": 1,
+      "total_runs": 8,
+      "median_first_perfect_evals": 4544.0,
+      "mean_test_completion": 0.76640625,
+      "mean_test_continuity": 0.37677086144685745,
+      "mean_test_fitness": 0.7454916669278254
+    },
+    "none": {
+      "runs_reaching_100_train": 0,
+      "total_runs": 8,
+      "median_first_perfect_evals": null,
+      "mean_test_completion": 0.5726562500000001,
+      "mean_test_continuity": 0.27954438515007496,
+      "mean_test_fitness": 0.596233142639953
+    }
+  },
+  "baselines": {
+    "random_test_mean_completion": 0.0837890625,
+    "random_repetitions": 32,
+    "radial_rule_solved": 28,
+    "height_rule_solved": 18,
+    "test_count": 160
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.21666666666666667,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.7858500624317706,
+      "archive_generation": 65,
+      "validation": {
+        "solved": 51,
+        "count": 64,
+        "completion_rate": 0.796875,
+        "mean_progress": 0.8327039496961373,
+        "mean_continuity": 0.42548829317092896,
+        "mean_fitness": 0.7716216066364892,
+        "by_direction": {
+          "assemble": {
+            "solved": 32,
+            "count": 32,
+            "mean_continuity": 0.5102139711380005
+          },
+          "disassemble": {
+            "solved": 19,
+            "count": 32,
+            "mean_continuity": 0.3407626152038574
+          }
+        }
+      },
+      "test": {
+        "solved": 130,
+        "count": 160,
+        "completion_rate": 0.8125,
+        "mean_progress": 0.8417735802800141,
+        "mean_continuity": 0.4492715895175934,
+        "mean_fitness": 0.7828982845178263,
+        "by_direction": {
+          "assemble": {
+            "solved": 77,
+            "count": 80,
+            "mean_continuity": 0.5079115033149719
+          },
+          "disassemble": {
+            "solved": 53,
+            "count": 80,
+            "mean_continuity": 0.39063167572021484
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.59375
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.35294117647058826,
+            "continuity": 0.15625
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5769230723381042
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.21428571428571427,
+            "continuity": 0.07692307978868484
+          }
+        ]
+      }
+    },
+    {
+      "seed": 11,
+      "variant": "none",
+      "gen0_max_train_solved": 0.21666666666666667,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.6127710118035038,
+      "archive_generation": 50,
+      "validation": {
+        "solved": 31,
+        "count": 64,
+        "completion_rate": 0.484375,
+        "mean_progress": 0.5465909307706183,
+        "mean_continuity": 0.1708318293094635,
+        "mean_fitness": 0.49022706460557053,
+        "by_direction": {
+          "assemble": {
+            "solved": 17,
+            "count": 32,
+            "mean_continuity": 0.12611381709575653
+          },
+          "disassemble": {
+            "solved": 14,
+            "count": 32,
+            "mean_continuity": 0.21554982662200928
+          }
+        }
+      },
+      "test": {
+        "solved": 85,
+        "count": 160,
+        "completion_rate": 0.53125,
+        "mean_progress": 0.5957541172063231,
+        "mean_continuity": 0.2113027572631836,
+        "mean_fitness": 0.5380864139686413,
+        "by_direction": {
+          "assemble": {
+            "solved": 42,
+            "count": 80,
+            "mean_continuity": 0.19124436378479004
+          },
+          "disassemble": {
+            "solved": 43,
+            "count": 80,
+            "mean_continuity": 0.23136115074157715
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.058823529411764705,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.17647058823529413,
+            "continuity": 0.0625
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.07142857142857142,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.07142857142857142,
+            "continuity": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 22,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.25,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.6618686273797192,
+      "archive_generation": 70,
+      "validation": {
+        "solved": 41,
+        "count": 64,
+        "completion_rate": 0.640625,
+        "mean_progress": 0.6812015892094017,
+        "mean_continuity": 0.21099108457565308,
+        "mean_fitness": 0.6106700129439042,
+        "by_direction": {
+          "assemble": {
+            "solved": 11,
+            "count": 32,
+            "mean_continuity": 0.06506076455116272
+          },
+          "disassemble": {
+            "solved": 30,
+            "count": 32,
+            "mean_continuity": 0.35692137479782104
+          }
+        }
+      },
+      "test": {
+        "solved": 98,
+        "count": 160,
+        "completion_rate": 0.6125,
+        "mean_progress": 0.6698341803213126,
+        "mean_continuity": 0.2296050786972046,
+        "mean_fitness": 0.603799815546268,
+        "by_direction": {
+          "assemble": {
+            "solved": 27,
+            "count": 80,
+            "mean_continuity": 0.09589804708957672
+          },
+          "disassemble": {
+            "solved": 71,
+            "count": 80,
+            "mean_continuity": 0.36331209540367126
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.29411764705882354,
+            "continuity": 0.21875
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.21428571428571427,
+            "continuity": 0.11538461595773697
+          }
+        ]
+      }
+    },
+    {
+      "seed": 22,
+      "variant": "none",
+      "gen0_max_train_solved": 0.25,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.7187351206223537,
+      "archive_generation": 74,
+      "validation": {
+        "solved": 42,
+        "count": 64,
+        "completion_rate": 0.65625,
+        "mean_progress": 0.7293201806873681,
+        "mean_continuity": 0.3694007694721222,
+        "mean_fitness": 0.6753322736311351,
+        "by_direction": {
+          "assemble": {
+            "solved": 18,
+            "count": 32,
+            "mean_continuity": 0.3048967719078064
+          },
+          "disassemble": {
+            "solved": 24,
+            "count": 32,
+            "mean_continuity": 0.4339047968387604
+          }
+        }
+      },
+      "test": {
+        "solved": 105,
+        "count": 160,
+        "completion_rate": 0.65625,
+        "mean_progress": 0.7415541469355807,
+        "mean_continuity": 0.3912357985973358,
+        "mean_fitness": 0.6890063963554038,
+        "by_direction": {
+          "assemble": {
+            "solved": 46,
+            "count": 80,
+            "mean_continuity": 0.3334289491176605
+          },
+          "disassemble": {
+            "solved": 59,
+            "count": 80,
+            "mean_continuity": 0.4490426480770111
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.35294117647058826,
+            "continuity": 0.21875
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.21428571428571427,
+            "continuity": 0.03846153989434242
+          }
+        ]
+      }
+    },
+    {
+      "seed": 33,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.2833333333333333,
+      "first_perfect_evals": 4544,
+      "best_training_fitness": 0.922979780100286,
+      "archive_generation": 70,
+      "validation": {
+        "solved": 63,
+        "count": 64,
+        "completion_rate": 0.984375,
+        "mean_progress": 0.9895833333333333,
+        "mean_continuity": 0.48757633566856384,
+        "mean_fitness": 0.9142822868501146,
+        "by_direction": {
+          "assemble": {
+            "solved": 32,
+            "count": 32,
+            "mean_continuity": 0.4260213375091553
+          },
+          "disassemble": {
+            "solved": 31,
+            "count": 32,
+            "mean_continuity": 0.5491313338279724
+          }
+        }
+      },
+      "test": {
+        "solved": 158,
+        "count": 160,
+        "completion_rate": 0.9875,
+        "mean_progress": 0.9916666666666666,
+        "mean_continuity": 0.4965461194515228,
+        "mean_fitness": 0.9173985853294528,
+        "by_direction": {
+          "assemble": {
+            "solved": 80,
+            "count": 80,
+            "mean_continuity": 0.42898091673851013
+          },
+          "disassemble": {
+            "solved": 78,
+            "count": 80,
+            "mean_continuity": 0.5641112327575684
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.625
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.42307692766189575
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5769230723381042
+          }
+        ]
+      }
+    },
+    {
+      "seed": 33,
+      "variant": "none",
+      "gen0_max_train_solved": 0.2833333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.5780845482212877,
+      "archive_generation": 72,
+      "validation": {
+        "solved": 35,
+        "count": 64,
+        "completion_rate": 0.546875,
+        "mean_progress": 0.5893520108363859,
+        "mean_continuity": 0.24668551981449127,
+        "mean_fitness": 0.5379520387256047,
+        "by_direction": {
+          "assemble": {
+            "solved": 7,
+            "count": 32,
+            "mean_continuity": 0.0885416641831398
+          },
+          "disassemble": {
+            "solved": 28,
+            "count": 32,
+            "mean_continuity": 0.40482938289642334
+          }
+        }
+      },
+      "test": {
+        "solved": 93,
+        "count": 160,
+        "completion_rate": 0.58125,
+        "mean_progress": 0.6193011675824176,
+        "mean_continuity": 0.28797823190689087,
+        "mean_fitness": 0.5696027299930421,
+        "by_direction": {
+          "assemble": {
+            "solved": 25,
+            "count": 80,
+            "mean_continuity": 0.16447916626930237
+          },
+          "disassemble": {
+            "solved": 68,
+            "count": 80,
+            "mean_continuity": 0.41147732734680176
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.375
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.42307692766189575
+          }
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.31666666666666665,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.7739933112514613,
+      "archive_generation": 74,
+      "validation": {
+        "solved": 44,
+        "count": 64,
+        "completion_rate": 0.6875,
+        "mean_progress": 0.7460850130772005,
+        "mean_continuity": 0.34269747138023376,
+        "mean_fitness": 0.6855768836736591,
+        "by_direction": {
+          "assemble": {
+            "solved": 30,
+            "count": 32,
+            "mean_continuity": 0.4990234076976776
+          },
+          "disassemble": {
+            "solved": 14,
+            "count": 32,
+            "mean_continuity": 0.18637153506278992
+          }
+        }
+      },
+      "test": {
+        "solved": 120,
+        "count": 160,
+        "completion_rate": 0.75,
+        "mean_progress": 0.8025126895163659,
+        "mean_continuity": 0.36037176847457886,
+        "mean_fitness": 0.7361915538077299,
+        "by_direction": {
+          "assemble": {
+            "solved": 76,
+            "count": 80,
+            "mean_continuity": 0.5107437372207642
+          },
+          "disassemble": {
+            "solved": 44,
+            "count": 80,
+            "mean_continuity": 0.20999984443187714
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.65625
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.058823529411764705,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.6153846383094788
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "none",
+      "gen0_max_train_solved": 0.31666666666666665,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.638880719622957,
+      "archive_generation": 74,
+      "validation": {
+        "solved": 37,
+        "count": 64,
+        "completion_rate": 0.578125,
+        "mean_progress": 0.6237114448051948,
+        "mean_continuity": 0.2911018431186676,
+        "mean_fitness": 0.5738200066782506,
+        "by_direction": {
+          "assemble": {
+            "solved": 9,
+            "count": 32,
+            "mean_continuity": 0.1114521324634552
+          },
+          "disassemble": {
+            "solved": 28,
+            "count": 32,
+            "mean_continuity": 0.47075155377388
+          }
+        }
+      },
+      "test": {
+        "solved": 104,
+        "count": 160,
+        "completion_rate": 0.65,
+        "mean_progress": 0.6908559842934843,
+        "mean_continuity": 0.34958910942077637,
+        "mean_fitness": 0.639665958761108,
+        "by_direction": {
+          "assemble": {
+            "solved": 27,
+            "count": 80,
+            "mean_continuity": 0.1803799271583557
+          },
+          "disassemble": {
+            "solved": 77,
+            "count": 80,
+            "mean_continuity": 0.5187983512878418
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.53125
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "seed": 55,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.3333333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.7939959302663734,
+      "archive_generation": 74,
+      "validation": {
+        "solved": 53,
+        "count": 64,
+        "completion_rate": 0.828125,
+        "mean_progress": 0.8573362835081585,
+        "mean_continuity": 0.3852779269218445,
+        "mean_fitness": 0.7865275310912323,
+        "by_direction": {
+          "assemble": {
+            "solved": 21,
+            "count": 32,
+            "mean_continuity": 0.32460445165634155
+          },
+          "disassemble": {
+            "solved": 32,
+            "count": 32,
+            "mean_continuity": 0.44595134258270264
+          }
+        }
+      },
+      "test": {
+        "solved": 138,
+        "count": 160,
+        "completion_rate": 0.8625,
+        "mean_progress": 0.885221688034188,
+        "mean_continuity": 0.42002901434898376,
+        "mean_fitness": 0.8154427894435912,
+        "by_direction": {
+          "assemble": {
+            "solved": 58,
+            "count": 80,
+            "mean_continuity": 0.3858247399330139
+          },
+          "disassemble": {
+            "solved": 80,
+            "count": 80,
+            "mean_continuity": 0.4542332589626312
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.34375
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.42307692766189575
+          }
+        ]
+      }
+    },
+    {
+      "seed": 55,
+      "variant": "none",
+      "gen0_max_train_solved": 0.3333333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.7052315636577503,
+      "archive_generation": 64,
+      "validation": {
+        "solved": 40,
+        "count": 64,
+        "completion_rate": 0.625,
+        "mean_progress": 0.7483191938270064,
+        "mean_continuity": 0.3168568015098572,
+        "mean_fitness": 0.6835998335169664,
+        "by_direction": {
+          "assemble": {
+            "solved": 26,
+            "count": 32,
+            "mean_continuity": 0.4129202961921692
+          },
+          "disassemble": {
+            "solved": 14,
+            "count": 32,
+            "mean_continuity": 0.22079327702522278
+          }
+        }
+      },
+      "test": {
+        "solved": 105,
+        "count": 160,
+        "completion_rate": 0.65625,
+        "mean_progress": 0.7644802797284415,
+        "mean_continuity": 0.3381698727607727,
+        "mean_fitness": 0.7005337222717933,
+        "by_direction": {
+          "assemble": {
+            "solved": 62,
+            "count": 80,
+            "mean_continuity": 0.4165399670600891
+          },
+          "disassemble": {
+            "solved": 43,
+            "count": 80,
+            "mean_continuity": 0.2597998082637787
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.47058823529411764,
+            "continuity": 0.09375
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.42857142857142855,
+            "continuity": 0.03846153989434242
+          }
+        ]
+      }
+    },
+    {
+      "seed": 66,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.2833333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.6429864942773308,
+      "archive_generation": 59,
+      "validation": {
+        "solved": 30,
+        "count": 64,
+        "completion_rate": 0.46875,
+        "mean_progress": 0.5991779921467422,
+        "mean_continuity": 0.1769331991672516,
+        "mean_fitness": 0.5358412746535548,
+        "by_direction": {
+          "assemble": {
+            "solved": 13,
+            "count": 32,
+            "mean_continuity": 0.14383642375469208
+          },
+          "disassemble": {
+            "solved": 17,
+            "count": 32,
+            "mean_continuity": 0.2100299894809723
+          }
+        }
+      },
+      "test": {
+        "solved": 92,
+        "count": 160,
+        "completion_rate": 0.575,
+        "mean_progress": 0.6765665615022233,
+        "mean_continuity": 0.22351136803627014,
+        "mean_fitness": 0.6086082821359946,
+        "by_direction": {
+          "assemble": {
+            "solved": 36,
+            "count": 80,
+            "mean_continuity": 0.18837866187095642
+          },
+          "disassemble": {
+            "solved": 56,
+            "count": 80,
+            "mean_continuity": 0.2586440443992615
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.47058823529411764,
+            "continuity": 0.03125
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.5,
+            "continuity": 0.03846153989434242
+          }
+        ]
+      }
+    },
+    {
+      "seed": 66,
+      "variant": "none",
+      "gen0_max_train_solved": 0.2833333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.5984717438255147,
+      "archive_generation": 68,
+      "validation": {
+        "solved": 30,
+        "count": 64,
+        "completion_rate": 0.46875,
+        "mean_progress": 0.5740674039502165,
+        "mean_continuity": 0.14593806862831116,
+        "mean_fitness": 0.5098480046516471,
+        "by_direction": {
+          "assemble": {
+            "solved": 16,
+            "count": 32,
+            "mean_continuity": 0.0900607705116272
+          },
+          "disassemble": {
+            "solved": 14,
+            "count": 32,
+            "mean_continuity": 0.20181536674499512
+          }
+        }
+      },
+      "test": {
+        "solved": 83,
+        "count": 160,
+        "completion_rate": 0.51875,
+        "mean_progress": 0.6136783350432248,
+        "mean_continuity": 0.18458375334739685,
+        "mean_fitness": 0.5493141495088869,
+        "by_direction": {
+          "assemble": {
+            "solved": 39,
+            "count": 80,
+            "mean_continuity": 0.1425599753856659
+          },
+          "disassemble": {
+            "solved": 44,
+            "count": 80,
+            "mean_continuity": 0.2266075313091278
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.5882352941176471,
+            "continuity": 0.09375
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.35714285714285715,
+            "continuity": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 77,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.3333333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.6583440646344594,
+      "archive_generation": 73,
+      "validation": {
+        "solved": 43,
+        "count": 64,
+        "completion_rate": 0.671875,
+        "mean_progress": 0.7103766025641025,
+        "mean_continuity": 0.3493804931640625,
+        "mean_fitness": 0.6562271899550567,
+        "by_direction": {
+          "assemble": {
+            "solved": 12,
+            "count": 32,
+            "mean_continuity": 0.1225508451461792
+          },
+          "disassemble": {
+            "solved": 31,
+            "count": 32,
+            "mean_continuity": 0.5762101411819458
+          }
+        }
+      },
+      "test": {
+        "solved": 110,
+        "count": 160,
+        "completion_rate": 0.6875,
+        "mean_progress": 0.7264158089663605,
+        "mean_continuity": 0.3751600682735443,
+        "mean_fitness": 0.6737274485521987,
+        "by_direction": {
+          "assemble": {
+            "solved": 30,
+            "count": 80,
+            "mean_continuity": 0.15076975524425507
+          },
+          "disassemble": {
+            "solved": 80,
+            "count": 80,
+            "mean_continuity": 0.5995503664016724
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.058823529411764705,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.59375
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.07142857142857142,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5384615659713745
+          }
+        ]
+      }
+    },
+    {
+      "seed": 77,
+      "variant": "none",
+      "gen0_max_train_solved": 0.3333333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.5825959028888882,
+      "archive_generation": 63,
+      "validation": {
+        "solved": 26,
+        "count": 64,
+        "completion_rate": 0.40625,
+        "mean_progress": 0.5151268653221779,
+        "mean_continuity": 0.24962735176086426,
+        "mean_fitness": 0.4753019394841482,
+        "by_direction": {
+          "assemble": {
+            "solved": 8,
+            "count": 32,
+            "mean_continuity": 0.1581384390592575
+          },
+          "disassemble": {
+            "solved": 18,
+            "count": 32,
+            "mean_continuity": 0.3411162495613098
+          }
+        }
+      },
+      "test": {
+        "solved": 68,
+        "count": 160,
+        "completion_rate": 0.425,
+        "mean_progress": 0.5146008520686829,
+        "mean_continuity": 0.27846038341522217,
+        "mean_fitness": 0.4791797838370358,
+        "by_direction": {
+          "assemble": {
+            "solved": 19,
+            "count": 80,
+            "mean_continuity": 0.1856304109096527
+          },
+          "disassemble": {
+            "solved": 49,
+            "count": 80,
+            "mean_continuity": 0.3712903559207916
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.23529411764705882,
+            "continuity": 0.15625
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.14285714285714285,
+            "continuity": 0.07692307978868484
+          }
+        ]
+      }
+    },
+    {
+      "seed": 88,
+      "variant": "elite",
+      "gen0_max_train_solved": 0.2833333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.7625192359954311,
+      "archive_generation": 74,
+      "validation": {
+        "solved": 55,
+        "count": 64,
+        "completion_rate": 0.859375,
+        "mean_progress": 0.9012603498931624,
+        "mean_continuity": 0.45684680342674255,
+        "mean_fitness": 0.834598320033227,
+        "by_direction": {
+          "assemble": {
+            "solved": 25,
+            "count": 32,
+            "mean_continuity": 0.3995820879936218
+          },
+          "disassemble": {
+            "solved": 30,
+            "count": 32,
+            "mean_continuity": 0.5141115188598633
+          }
+        }
+      },
+      "test": {
+        "solved": 135,
+        "count": 160,
+        "completion_rate": 0.84375,
+        "mean_progress": 0.8904891666748285,
+        "mean_continuity": 0.45967188477516174,
+        "mean_fitness": 0.8258665760895418,
+        "by_direction": {
+          "assemble": {
+            "solved": 56,
+            "count": 80,
+            "mean_continuity": 0.3803747594356537
+          },
+          "disassemble": {
+            "solved": 79,
+            "count": 80,
+            "mean_continuity": 0.5389690399169922
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.47058823529411764,
+            "continuity": 0.3125
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.5714285714285714,
+            "continuity": 0.38461539149284363
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": true,
+            "progress": 1.0,
+            "continuity": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "seed": 88,
+      "variant": "none",
+      "gen0_max_train_solved": 0.2833333333333333,
+      "first_perfect_evals": null,
+      "best_training_fitness": 0.6345439249442443,
+      "archive_generation": 74,
+      "validation": {
+        "solved": 34,
+        "count": 64,
+        "completion_rate": 0.53125,
+        "mean_progress": 0.6433728380994006,
+        "mean_continuity": 0.1638525277376175,
+        "mean_fitness": 0.5714447934048679,
+        "by_direction": {
+          "assemble": {
+            "solved": 19,
+            "count": 32,
+            "mean_continuity": 0.1443006992340088
+          },
+          "disassemble": {
+            "solved": 15,
+            "count": 32,
+            "mean_continuity": 0.1834043562412262
+          }
+        }
+      },
+      "test": {
+        "solved": 90,
+        "count": 160,
+        "completion_rate": 0.5625,
+        "mean_progress": 0.6767302458570841,
+        "mean_continuity": 0.1950351744890213,
+        "mean_fitness": 0.604475986423712,
+        "by_direction": {
+          "assemble": {
+            "solved": 48,
+            "count": 80,
+            "mean_continuity": 0.20013956725597382
+          },
+          "disassemble": {
+            "solved": 42,
+            "count": 80,
+            "mean_continuity": 0.18993079662322998
+          }
+        },
+        "showcase": [
+          {
+            "label": "Tam TTI Combat (17 parça) · Sıfırdan Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Tam TTI Combat (17 parça) · Tam Demontaj",
+            "solved": false,
+            "progress": 0.5294117647058824,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Montaj",
+            "solved": false,
+            "progress": 0.0,
+            "continuity": 0.0
+          },
+          {
+            "label": "Sade TTI Combat (14 parça) · Demontaj",
+            "solved": false,
+            "progress": 0.42857142857142855,
+            "continuity": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}
